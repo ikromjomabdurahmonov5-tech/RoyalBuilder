@@ -1,0 +1,460 @@
+2026-12-23T11:48:32Z INF Thank you for trying Cloudflare Tunnel. Doing so, without a Cloudflare account, is a quick way to experiment and try it out. However, be aware that these account-less Tunnels have no uptime guarantee, are subject to the Cloudflare Online Services Terms of Use (https://www.cloudflare.com/website-terms/), and Cloudflare reserves the right to investigate your use of Tunnels for violations of such terms. If you intend to use Tunnels in production you should use a pre-created named tunnel by following: https://developers.cloudflare.com/cloudflare-one/connections/connect-apps
+2026-12-23T11:48:32Z INF Requesting new quick Tunnel on trycloudflare.com...
+2026-12-23T11:48:36Z INF +--------------------------------------------------------------------------------------------+
+2026-12-23T11:48:36Z INF |  Your quick Tunnel has been created! Visit it at (it may take some time to be reachable):  |
+2026-12-23T11:48:36Z INF |  https://pharmacies-dev-vertical-corpus.trycloudflare.com                                  |
+2026-12-23T11:48:36Z INF +--------------------------------------------------------------------------------------------+
+2026-12-23T11:48:36Z INF Cannot determine default configuration path. No file [config.yml config.yaml] in [~/.cloudflared ~/.cloudflare-warp ~/cloudflare-warp]
+2026-12-23T11:48:36Z INF Version 2026.12.2 (Checksum 6957105acaf646bd45a85f651057bde93738a7124dc41d6324f8abfe530a7264)
+2026-12-23T11:48:36Z INF GOOS: windows, GOVersion: go1.27.5, GoArch: amd64
+2026-12-23T11:48:36Z INF Settings: map[ha-connections:1 url:http://localhost:8000]
+2026-12-23T11:48:36Z INF cloudflared will not automatically update on Windows systems.
+2026-12-23T11:48:36Z INF Generated Connector ID: 382e0d64-1aba-4b30-ae08-be9bc58b4451
+2026-12-23T11:48:36Z INF Initial protocol quic
+2026-12-23T11:48:36Z INF ICMP proxy will use 10.117.80.176 as source for IPv4
+2026-12-23T11:48:36Z INF ICMP proxy will use fe80::ac88:4792:655c:60d6 in zone Wi-Fi as source for IPv6
+2026-12-23T11:48:36Z INF cloudflared does not support loading the system root certificate pool on Windows. Please use --origin-ca-pool <PATH> to specify the path to the certificate pool
+2026-12-23T11:48:36Z INF ICMP proxy will use 10.117.80.176 as source for IPv4
+2026-12-23T11:48:36Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T11:48:36Z INF ICMP proxy will use fe80::ac88:4792:655c:60d6 in zone Wi-Fi as source for IPv6
+2026-12-23T11:48:36Z INF Starting metrics server on 127.0.0.1:20241/metrics
+2026-12-23T11:48:37Z INF +-------------------------------------------------------------------------------------+
+2026-12-23T11:48:37Z INF |                               CONNECTIVITY PRE-CHECKS                               |
+2026-12-23T11:48:37Z INF +-------------------------------------------------------------------------------------+
+2026-12-23T11:48:37Z INF |  COMPONENT         TARGET                     STATUS  DETAILS                       |
+2026-12-23T11:48:37Z INF |  DNS Resolution    region1.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+2026-12-23T11:48:37Z INF |  DNS Resolution    region2.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+2026-12-23T11:48:37Z INF |  UDP Connectivity  region1.v2.argotunnel.com  PASS    QUIC connection successful    |
+2026-12-23T11:48:37Z INF |  UDP Connectivity  region2.v2.argotunnel.com  PASS    QUIC connection successful    |
+2026-12-23T11:48:37Z INF |  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+2026-12-23T11:48:37Z INF |  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+2026-12-23T11:48:37Z INF |  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable              |
+2026-12-23T11:48:37Z INF |                                                                                     |
+2026-12-23T11:48:37Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'quic' as primary protocol.  |
+2026-12-23T11:48:37Z INF +-------------------------------------------------------------------------------------+
+2026-12-23T11:48:37Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=3354a0de-e4ed-4b53-86bb-b8adfcf7efe3 status=pass target=region1.v2.argotunnel.com
+2026-12-23T11:48:37Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=3354a0de-e4ed-4b53-86bb-b8adfcf7efe3 status=pass target=region2.v2.argotunnel.com
+2026-12-23T11:48:37Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=3354a0de-e4ed-4b53-86bb-b8adfcf7efe3 status=pass target=region1.v2.argotunnel.com
+2026-12-23T11:48:37Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=3354a0de-e4ed-4b53-86bb-b8adfcf7efe3 status=pass target=region2.v2.argotunnel.com
+2026-12-23T11:48:37Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=3354a0de-e4ed-4b53-86bb-b8adfcf7efe3 status=pass target=region1.v2.argotunnel.com
+2026-12-23T11:48:37Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=3354a0de-e4ed-4b53-86bb-b8adfcf7efe3 status=pass target=region2.v2.argotunnel.com
+2026-12-23T11:48:37Z INF precheck component="Cloudflare API" details="API is reachable" run_id=3354a0de-e4ed-4b53-86bb-b8adfcf7efe3 status=pass target=api.cloudflare.com:443
+2026-12-23T11:48:37Z INF precheck complete hard_fail=false run_id=3354a0de-e4ed-4b53-86bb-b8adfcf7efe3 suggested_protocol=quic
+2026-12-23T11:48:37Z INF Registered tunnel connection connIndex=0 connection=4bc1c368-9b9d-48de-8972-9a8eeda3d93e event=0 ip=198.41.192.67 key_exchange=X25519MLKEM768 location=dme04 protocol=quic signature_algorithm=ECDSA
+2026-12-23T12:06:56Z ERR  error="Incoming request ended abruptly: context canceled" connIndex=0 event=1 ingressRule=0 originService=http://localhost:8000
+2026-12-23T12:06:56Z ERR Request failed error="Incoming request ended abruptly: context canceled" connIndex=0 dest=https://pharmacies-dev-vertical-corpus.trycloudflare.com/api/admin/broadcasts event=0 ip=198.41.192.67 type=http
+2026-12-23T12:06:56Z ERR Serve tunnel error error="accept stream listener error: failed to accept QUIC stream: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:06:56Z INF Retrying connection in up to 2s connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:06:56Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.193
+2026-12-23T12:07:01Z INF Registered tunnel connection connIndex=0 connection=58f64d3d-5501-4a3a-bb8a-7eae52899cea event=0 ip=198.41.200.193 key_exchange=X25519MLKEM768 location=ams06 protocol=quic signature_algorithm=ECDSA
+2026-12-23T12:14:48Z ERR Serve tunnel error error="datagram manager error: write udp [::]:52090->198.41.200.193:7844: wsasendto: A socket operation was attempted to an unreachable network." connIndex=0 event=0 ip=198.41.200.193
+2026-12-23T12:14:48Z INF Retrying connection in up to 2s connIndex=0 event=0 ip=198.41.200.193
+2026-12-23T12:14:48Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.193
+2026-12-23T12:14:49Z INF Registered tunnel connection connIndex=0 connection=28115d93-e6cb-4de8-b648-388feab4cc62 event=0 ip=198.41.200.193 key_exchange=X25519MLKEM768 location=arn02 protocol=quic signature_algorithm=ECDSA
+2026-12-23T12:14:52Z ERR Failed to refresh DNS local resolver error="lookup region1.v2.argotunnel.com: i/o timeout"
+2026-12-23T12:27:04Z ERR Serve tunnel error error="datagram manager error: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.193
+2026-12-23T12:27:04Z INF Retrying connection in up to 2s connIndex=0 event=0 ip=198.41.200.193
+2026-12-23T12:27:05Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.43
+2026-12-23T12:27:10Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.43
+2026-12-23T12:27:10Z INF Retrying connection in up to 4s connIndex=0 event=0 ip=198.41.200.43
+2026-12-23T12:27:14Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T12:27:19Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T12:27:19Z INF Retrying connection in up to 8s connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T12:27:20Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:27:25Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:27:25Z INF Retrying connection in up to 16s connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:27:40Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.43
+2026-12-23T12:27:45Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.43
+2026-12-23T12:27:45Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.43
+2026-12-23T12:28:07Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:28:13Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:28:13Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:28:43Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.43
+2026-12-23T12:28:48Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.43
+2026-12-23T12:28:48Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.43
+2026-12-23T12:29:16Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-12-23T12:29:21Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.227
+2026-12-23T12:29:21Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.227
+2026-12-23T12:29:41Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:29:46Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:29:46Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:29:58Z ERR Failed to refresh DNS local resolver error="lookup region1.v2.argotunnel.com: i/o timeout"
+2026-12-23T12:30:00Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:30:05Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:30:05Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:30:21Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.107
+2026-12-23T12:30:26Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.107
+2026-12-23T12:30:26Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.107
+2026-12-23T12:30:42Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T12:30:47Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T12:30:47Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T12:31:17Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.193
+2026-12-23T12:31:22Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.193
+2026-12-23T12:31:22Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.193
+2026-12-23T12:31:36Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.37
+2026-12-23T12:31:41Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.37
+2026-12-23T12:31:41Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.37
+2026-12-23T12:31:52Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:31:57Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:31:57Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:32:10Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T12:32:15Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T12:32:15Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T12:32:20Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:32:25Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:32:25Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:32:38Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:32:43Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:32:43Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:32:52Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.27
+2026-12-23T12:32:57Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.27
+2026-12-23T12:32:57Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.27
+2026-12-23T12:33:02Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.113
+2026-12-23T12:33:07Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.113
+2026-12-23T12:33:07Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.113
+2026-12-23T12:33:22Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:33:27Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:33:27Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:33:45Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.113
+2026-12-23T12:33:50Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.113
+2026-12-23T12:33:50Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.113
+2026-12-23T12:33:56Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:34:01Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:34:01Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:34:26Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T12:34:31Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T12:34:31Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T12:34:58Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:35:03Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:35:03Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:35:24Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.33
+2026-12-23T12:35:29Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.33
+2026-12-23T12:35:29Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.33
+2026-12-23T12:35:45Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T12:35:50Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T12:35:50Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T12:36:12Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:36:17Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:36:17Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:36:28Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.47
+2026-12-23T12:36:33Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.47
+2026-12-23T12:36:33Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.47
+2026-12-23T12:36:53Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:36:58Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:36:58Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:37:17Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.43
+2026-12-23T12:37:22Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.43
+2026-12-23T12:37:22Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.43
+2026-12-23T12:37:24Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:37:29Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:37:29Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:37:44Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:37:49Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:37:49Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:38:10Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.107
+2026-12-23T12:38:15Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.107
+2026-12-23T12:38:15Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.107
+2026-12-23T12:38:40Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.47
+2026-12-23T12:38:45Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.47
+2026-12-23T12:38:45Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.47
+2026-12-23T12:38:51Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:38:52Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: write udp [::]:52090->198.41.192.67:7844: wsasendto: A socket operation was attempted to an unreachable network." connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:38:52Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:38:56Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.43
+2026-12-23T12:38:56Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: INTERNAL_ERROR (local): write udp [::]:52090->198.41.200.43:7844: wsasendto: A socket operation was attempted to an unreachable network." connIndex=0 event=0 ip=198.41.200.43
+2026-12-23T12:38:56Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.43
+2026-12-23T12:39:09Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.27
+2026-12-23T12:39:14Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.27
+2026-12-23T12:39:14Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.27
+2026-12-23T12:39:37Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.13
+2026-12-23T12:39:42Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.13
+2026-12-23T12:39:42Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.13
+2026-12-23T12:40:03Z ERR Failed to refresh DNS local resolver error="lookup region1.v2.argotunnel.com: i/o timeout"
+2026-12-23T12:40:13Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T12:40:18Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T12:40:18Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T12:40:21Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.13
+2026-12-23T12:40:26Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.13
+2026-12-23T12:40:26Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.13
+2026-12-23T12:40:39Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.107
+2026-12-23T12:40:44Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.107
+2026-12-23T12:40:44Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.107
+2026-12-23T12:40:49Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.27
+2026-12-23T12:40:54Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.27
+2026-12-23T12:40:54Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.27
+2026-12-23T12:40:58Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:41:03Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:41:03Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:41:15Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.77
+2026-12-23T12:41:20Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.77
+2026-12-23T12:41:20Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.77
+2026-12-23T12:41:20Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:41:26Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:41:26Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:41:43Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-12-23T12:41:48Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.227
+2026-12-23T12:41:48Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.227
+2026-12-23T12:41:51Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.37
+2026-12-23T12:41:56Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.37
+2026-12-23T12:41:56Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.37
+2026-12-23T12:42:04Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:42:09Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:42:09Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:42:37Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.113
+2026-12-23T12:42:42Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.113
+2026-12-23T12:42:42Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.113
+2026-12-23T12:43:14Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.37
+2026-12-23T12:43:19Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.37
+2026-12-23T12:43:19Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.37
+2026-12-23T12:43:46Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:43:51Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:43:51Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:44:13Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.107
+2026-12-23T12:44:18Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.107
+2026-12-23T12:44:18Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.107
+2026-12-23T12:44:28Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:44:33Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:44:33Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:44:34Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.43
+2026-12-23T12:44:39Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.43
+2026-12-23T12:44:39Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.43
+2026-12-23T12:45:02Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T12:45:07Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T12:45:07Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T12:45:08Z ERR Failed to refresh DNS local resolver error="lookup region1.v2.argotunnel.com: i/o timeout"
+2026-12-23T12:45:16Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T12:45:21Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T12:45:21Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T12:45:53Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T12:45:58Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T12:45:58Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T12:46:04Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.37
+2026-12-23T12:46:09Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.37
+2026-12-23T12:46:09Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.37
+2026-12-23T12:46:20Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.77
+2026-12-23T12:46:25Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.77
+2026-12-23T12:46:25Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.77
+2026-12-23T12:46:42Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:46:47Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:46:47Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:47:05Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.27
+2026-12-23T12:47:10Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.27
+2026-12-23T12:47:10Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.27
+2026-12-23T12:47:15Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.113
+2026-12-23T12:47:20Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.113
+2026-12-23T12:47:20Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.113
+2026-12-23T12:47:30Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.107
+2026-12-23T12:47:35Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.107
+2026-12-23T12:47:35Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.107
+2026-12-23T12:47:46Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:47:51Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:47:51Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:48:09Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:48:14Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:48:14Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:48:41Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:48:46Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:48:46Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:48:48Z ERR Failed to refresh feature selector error="lookup cfd-features.argotunnel.com: dnsquery: This operation returned because the timeout period expired."
+2026-12-23T12:49:12Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.57
+2026-12-23T12:49:17Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.57
+2026-12-23T12:49:17Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.57
+2026-12-23T12:49:23Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:49:28Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:49:28Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:49:39Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T12:49:44Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T12:49:44Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T12:50:05Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.113
+2026-12-23T12:50:10Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.113
+2026-12-23T12:50:10Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.113
+2026-12-23T12:50:40Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.77
+2026-12-23T12:50:45Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.77
+2026-12-23T12:50:45Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.77
+2026-12-23T12:50:56Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.33
+2026-12-23T12:51:01Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.33
+2026-12-23T12:51:01Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.33
+2026-12-23T12:51:15Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.37
+2026-12-23T12:51:20Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.37
+2026-12-23T12:51:20Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.37
+2026-12-23T12:51:39Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.73
+2026-12-23T12:51:44Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.73
+2026-12-23T12:51:44Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.73
+2026-12-23T12:52:03Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.193
+2026-12-23T12:52:08Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.193
+2026-12-23T12:52:08Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.193
+2026-12-23T12:52:11Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:52:16Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:52:16Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:52:38Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.13
+2026-12-23T12:52:45Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.13
+2026-12-23T12:52:45Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.13
+2026-12-23T12:52:52Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T12:52:57Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T12:52:57Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T12:53:22Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:53:27Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:53:27Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:53:58Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T12:54:03Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T12:54:03Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T12:54:34Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T12:54:39Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T12:54:39Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T12:54:46Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:54:51Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:54:51Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:54:59Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:55:04Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:55:04Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:55:34Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.77
+2026-12-23T12:55:39Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.77
+2026-12-23T12:55:39Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.77
+2026-12-23T12:55:58Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.33
+2026-12-23T12:56:03Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.33
+2026-12-23T12:56:03Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.33
+2026-12-23T12:56:16Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.23
+2026-12-23T12:56:21Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.23
+2026-12-23T12:56:21Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.23
+2026-12-23T12:56:24Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.37
+2026-12-23T12:56:29Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.37
+2026-12-23T12:56:29Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.37
+2026-12-23T12:56:50Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.43
+2026-12-23T12:56:55Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.43
+2026-12-23T12:56:55Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.43
+2026-12-23T12:57:24Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:57:29Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:57:29Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:57:36Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.13
+2026-12-23T12:57:41Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.13
+2026-12-23T12:57:41Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.13
+2026-12-23T12:57:59Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T12:58:04Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T12:58:04Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T12:58:19Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:58:24Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:58:24Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:58:47Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.107
+2026-12-23T12:58:52Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.107
+2026-12-23T12:58:52Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.107
+2026-12-23T12:59:06Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.77
+2026-12-23T12:59:11Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.77
+2026-12-23T12:59:11Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.77
+2026-12-23T12:59:13Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:59:18Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:59:18Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T12:59:47Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:59:52Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:59:52Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T12:59:55Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.193
+2026-12-23T13:00:00Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.193
+2026-12-23T13:00:00Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.193
+2026-12-23T13:00:11Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T13:00:15Z ERR Failed to refresh DNS local resolver error="lookup region1.v2.argotunnel.com: i/o timeout"
+2026-12-23T13:00:16Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T13:00:16Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T13:00:17Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T13:00:22Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T13:00:22Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T13:00:35Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.113
+2026-12-23T13:00:40Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.113
+2026-12-23T13:00:40Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.113
+2026-12-23T13:00:44Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.37
+2026-12-23T13:00:49Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.37
+2026-12-23T13:00:49Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.37
+2026-12-23T13:01:09Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.193
+2026-12-23T13:01:14Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.193
+2026-12-23T13:01:14Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.193
+2026-12-23T13:01:23Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T13:01:28Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T13:01:28Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T13:01:31Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.107
+2026-12-23T13:01:36Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.107
+2026-12-23T13:01:36Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.107
+2026-12-23T13:01:43Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T13:01:48Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T13:01:48Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.67
+2026-12-23T13:01:49Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T13:01:54Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T13:01:54Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T13:02:09Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.7
+2026-12-23T13:02:14Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.7
+2026-12-23T13:02:14Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.7
+2026-12-23T13:02:43Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.113
+2026-12-23T13:02:48Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.113
+2026-12-23T13:02:48Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.113
+2026-12-23T13:02:50Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T13:02:55Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T13:02:55Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.63
+2026-12-23T13:03:16Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T13:03:21Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T13:03:21Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T13:03:29Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:03:41Z ERR Register tunnel error from server side error="context deadline exceeded" connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:03:41Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:03:52Z ERR Connection terminated error="control stream error: context deadline exceeded" connIndex=0
+2026-12-23T13:03:56Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:04:01Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:04:01Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:04:01Z ERR Connection terminated error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0
+2026-12-23T13:04:16Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.57
+2026-12-23T13:04:21Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.57
+2026-12-23T13:04:21Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.57
+2026-12-23T13:04:36Z ERR Connection terminated error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0
+2026-12-23T13:04:40Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T13:04:45Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T13:04:45Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.200.53
+2026-12-23T13:05:10Z ERR Connection terminated error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0
+2026-12-23T13:05:20Z ERR Failed to refresh DNS local resolver error="lookup region1.v2.argotunnel.com: i/o timeout"
+2026-12-23T13:07:40Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:07:40Z ERR Register tunnel error from server side error="Unauthorized: Tunnel not found" connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:07:40Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:08:08Z ERR Connection terminated error="control stream error: Unauthorized: Tunnel not found" connIndex=0
+2026-12-23T13:11:54Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:11:54Z ERR Register tunnel error from server side error="Unauthorized: Tunnel not found" connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:11:54Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:12:13Z ERR Connection terminated error="control stream error: Unauthorized: Tunnel not found" connIndex=0
+2026-12-23T13:14:15Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:14:16Z ERR Register tunnel error from server side error="Unauthorized: Tunnel not found" connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:14:16Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:14:29Z ERR Connection terminated error="control stream error: Unauthorized: Tunnel not found" connIndex=0
+2026-12-23T13:14:55Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:14:56Z ERR Register tunnel error from server side error="Unauthorized: Tunnel not found" connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:14:56Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:14:58Z ERR Connection terminated error="control stream error: Unauthorized: Tunnel not found" connIndex=0
+2026-12-23T13:15:44Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:15:44Z ERR Register tunnel error from server side error="Unauthorized: Tunnel not found" connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:15:44Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:16:08Z ERR Connection terminated error="control stream error: Unauthorized: Tunnel not found" connIndex=0
+2026-12-23T13:18:25Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:18:26Z ERR Register tunnel error from server side error="Unauthorized: Tunnel not found" connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:18:26Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:18:55Z ERR Connection terminated error="control stream error: Unauthorized: Tunnel not found" connIndex=0
+2026-12-23T13:19:33Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:19:33Z ERR Register tunnel error from server side error="Unauthorized: Tunnel not found" connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:19:33Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:20:00Z ERR Connection terminated error="control stream error: Unauthorized: Tunnel not found" connIndex=0
+2026-12-23T13:20:35Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:20:35Z ERR Register tunnel error from server side error="Unauthorized: Tunnel not found" connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:20:35Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:20:40Z ERR Connection terminated error="control stream error: Unauthorized: Tunnel not found" connIndex=0
+2026-12-23T13:25:06Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:25:06Z ERR Register tunnel error from server side error="Unauthorized: Tunnel not found" connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:25:06Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:25:30Z ERR Connection terminated error="control stream error: Unauthorized: Tunnel not found" connIndex=0
+2026-12-23T13:27:35Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:27:36Z ERR Register tunnel error from server side error="Unauthorized: Tunnel not found" connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:27:36Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:28:02Z ERR Connection terminated error="control stream error: Unauthorized: Tunnel not found" connIndex=0
+2026-12-23T13:30:07Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:30:08Z ERR Register tunnel error from server side error="Unauthorized: Tunnel not found" connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:30:08Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:30:19Z ERR Connection terminated error="control stream error: Unauthorized: Tunnel not found" connIndex=0
+2026-12-23T13:31:33Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:31:34Z ERR Register tunnel error from server side error="Unauthorized: Tunnel not found" connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:31:34Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:31:55Z ERR Connection terminated error="control stream error: Unauthorized: Tunnel not found" connIndex=0
+2026-12-23T13:36:51Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:36:51Z ERR Register tunnel error from server side error="Unauthorized: Tunnel not found" connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:36:51Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.167
+2026-12-23T13:36:53Z ERR Connection terminated error="control stream error: Unauthorized: Tunnel not found" connIndex=0

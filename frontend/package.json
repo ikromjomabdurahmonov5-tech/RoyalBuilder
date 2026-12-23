@@ -1,0 +1,7 @@
+{
+  "name": "bot-factory-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vanilla JS Telegram Web App (build talab qilinmaydi). Backend /static orqali xizmat qiladi.",
+  "scripts": { "check": "node --check src/common.js && node --check src/app.js && node --check src/admin.js" }
+}

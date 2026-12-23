@@ -1,0 +1,47 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment: {POSTGRES_USER: botfactory, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-change-me}", POSTGRES_DB: botfactory}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U botfactory"], interval: 5s, timeout: 3s, retries: 10}
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    healthcheck: {test: ["CMD", "redis-cli", "ping"], interval: 5s, timeout: 3s, retries: 10}
+
+  api:
+    build: {context: ., dockerfile: docker/Dockerfile.backend}
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://botfactory:${POSTGRES_PASSWORD:-change-me}@db:5432/botfactory
+      REDIS_URL: redis://redis:6379/0
+      DATA_DIR: /data
+      BOT_RUNTIME: docker
+      EMBED_BOT: "0"
+      AUTO_CREATE_DB: "0"
+      RUN_WORKERS: "1"
+    command: sh -c "cd /srv && alembic upgrade head && cd backend && python -m app.seed && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    ports: ["8000:8000"]
+    volumes:
+      - appdata:/data
+      - /var/run/docker.sock:/var/run/docker.sock   # foydalanuvchi botlari uchun konteyner ishga tushirish (README: xavfsizlik)
+    depends_on: {db: {condition: service_healthy}, redis: {condition: service_healthy}}
+    healthcheck: {test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/api/health')"], interval: 10s, timeout: 5s, retries: 12}
+
+  bot:
+    build: {context: ., dockerfile: docker/Dockerfile.backend}
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://botfactory:${POSTGRES_PASSWORD:-change-me}@db:5432/botfactory
+      REDIS_URL: redis://redis:6379/0
+      DATA_DIR: /data
+      AUTO_CREATE_DB: "0"
+    command: python -m app.bot.main
+    volumes: [appdata:/data]
+    depends_on: {api: {condition: service_healthy}}
+
+volumes: {pgdata: {}, appdata: {}}
