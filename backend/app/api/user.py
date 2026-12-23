@@ -151,7 +151,7 @@ def my_bots(user: User = Depends(current_user), db=Depends(get_db)):
 @router.post("/bots")
 def create_bot(body: CreateBotIn, user: User = Depends(current_user), db=Depends(get_db)):
     limits.hit(f"mkbot:{user.id}", 10, 3600)
-    return _views(db, [botsvc.create_bot(db, user, body.template_id, body.token)])[0]
+    return _views(db, [botsvc.create_bot(db, user, body.template_id, body.token, body.admin_id)])[0]
 
 
 @router.get("/bots/{bid}")

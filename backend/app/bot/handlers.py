@@ -31,6 +31,7 @@ STATUS = {"running": "🟢 Ishlayapti", "starting": "🟡 Ishga tushmoqda", "sto
 
 
 class Create(StatesGroup):
+    admin = State()
     token = State()
 
 
@@ -202,9 +203,20 @@ async def make_start(cb: CallbackQuery, state: FSMContext, uid: int):
     if t["your_price"] > bal:
         return await show(cb, f"⚠️ Balans yetarli emas. Kerak: {money(t['your_price'])}, sizda: {money(bal)}.",
                           ikb([[btn("💳 Hisobni to'ldirish", "topup")], [btn("⬅️ Orqaga", "tpls")]]))
-    await state.set_state(Create.token)
+    await state.set_state(Create.admin)
     await state.update_data(template_id=tid)
-    await show(cb, "🔑 @BotFather da yangi bot yarating va <b>tokenini</b> shu yerga yuboring.\n\nBekor qilish: /cancel")
+    await show(cb, "👤 Botda kim admin bo'lsin? Uning <b>Telegram ID raqamini</b> yuboring.\n\n"
+                   f"Sizning ID raqamingiz: <code>{cb.from_user.id}</code>\n\nBekor qilish: /cancel")
+
+
+@router.message(Create.admin, F.text, ~F.text.startswith("/"), ~F.text.in_(MENU_TEXTS))
+async def make_admin(m: Message, state: FSMContext):
+    value = m.text.strip()
+    if not (value.isascii() and value.isdigit() and 5 <= len(value) <= 15):
+        return await m.answer("⚠️ ID faqat raqamlardan iborat bo'ladi, masalan: 123456789. Qayta yuboring yoki /cancel.")
+    await state.update_data(admin_id=int(value))
+    await state.set_state(Create.token)
+    await m.answer("🔑 Endi @BotFather da yangi bot yarating va <b>tokenini</b> shu yerga yuboring.\n\nBekor qilish: /cancel")
 
 
 @router.message(Create.token, F.text, ~F.text.startswith("/"), ~F.text.in_(MENU_TEXTS))
@@ -216,7 +228,7 @@ async def make_token(m: Message, state: FSMContext, uid: int, is_admin: bool):
     except Exception:
         pass
     try:
-        bot = await dbcall(lambda db: botsvc.create_bot(db, db.get(User, uid), data["template_id"], token))
+        bot = await dbcall(lambda db: botsvc.create_bot(db, db.get(User, uid), data["template_id"], token, data.get("admin_id")))
     except AppError as e:
         return await m.answer(f"⚠️ {e.message}\nQayta yuboring yoki /cancel.")
     await state.clear()

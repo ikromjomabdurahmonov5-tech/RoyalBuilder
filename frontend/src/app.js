@@ -65,7 +65,9 @@ pages.create = async id => {
   const low = t.your_price > S.me.balance;
   return `<button class="btn sm" data-go="template/${t.id}">${ic('back')} Orqaga</button><br><br><div class="card" style="max-width:640px"><div class="steps"><span class="on"></span><span class="on"></span><span id="st3"></span></div><br>
   <h2>${esc(t.name)} yaratish</h2><p class="mut">1) @BotFather da /newbot buyrug'i bilan bot yarating. 2) Bergan <b>tokenni</b> pastga kiriting.</p>
-  ${low ? `<p class="neg">Balans yetarli emas (kerak: ${money(t.your_price)}).</p><button class="btn pri" data-go="wallet">Hisobni to'ldirish</button>` : `<form data-form="create" data-id="${t.id}"><label>BotFather tokeni</label>
+  ${low ? `<p class="neg">Balans yetarli emas (kerak: ${money(t.your_price)}).</p><button class="btn pri" data-go="wallet">Hisobni to'ldirish</button>` : `<form data-form="create" data-id="${t.id}"><label>Admin Telegram ID</label>
+  <input name="admin_id" required inputmode="numeric" pattern="[0-9]{5,15}" value="${S.me.tg_id}">
+  <label>BotFather tokeni</label>
   <input name="token" required autocomplete="off" placeholder="123456789:AAH..."><p class="sm mut">Yaratish: ${t.your_price === 0 ? 'bepul' : money(t.your_price)} · sinov ${t.trial_days} kun</p>
   <button class="btn pri block" id="mk-btn">${ic('play')} Yaratish va ishga tushirish</button></form><div id="mk-status"></div>`}</div>`;
 };
@@ -145,7 +147,7 @@ async function botAct(id, a) { await api(`/api/bots/${id}/${a}`, { method: 'POST
 const forms = {
   async create(f) {
     const btn = $('#mk-btn'); btn.disabled = true;
-    const b = await api('/api/bots', { json: { template_id: +f.dataset.id, token: f.elements.token.value.trim() } });
+    const b = await api('/api/bots', { json: { template_id: +f.dataset.id, token: f.elements.token.value.trim(), admin_id: +f.elements.admin_id.value } });
     $('#st3').classList.add('on'); $('#mk-status').innerHTML = `<br><div class="bar"><i style="width:60%"></i></div><p class="mut">@${esc(b.username)} ishga tushirilmoqda…</p>`;
     for (let i = 0; i < 40; i++) {
       await new Promise(r => setTimeout(r, 2000));

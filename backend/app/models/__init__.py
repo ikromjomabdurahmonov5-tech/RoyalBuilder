@@ -62,6 +62,7 @@ class Bot(Base):
     owner_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
     template_id: Mapped[int] = mapped_column(ForeignKey("bot_templates.id"))
     token_enc: Mapped[str] = mapped_column(Text)
+    admin_id: Mapped[int | None] = mapped_column(BigInteger, nullable=True)
     token_hash: Mapped[str] = mapped_column(String(64), unique=True)
     username: Mapped[str] = mapped_column(String(64), default="")
     name: Mapped[str] = mapped_column(String(128), default="")

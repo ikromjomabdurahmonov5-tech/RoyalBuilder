@@ -1,6 +1,6 @@
 from contextlib import contextmanager
 
-from sqlalchemy import create_engine, event
+from sqlalchemy import create_engine, event, inspect, text
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 from ..config import settings
@@ -55,3 +55,7 @@ def session_scope():
 def init_db():
     from .. import models  # noqa: F401
     Base.metadata.create_all(engine)
+    # eski bazaga yangi ustunni qo'shish
+    if "admin_id" not in {c["name"] for c in inspect(engine).get_columns("bots")}:
+        with engine.begin() as conn:
+            conn.execute(text("ALTER TABLE bots ADD COLUMN admin_id BIGINT"))

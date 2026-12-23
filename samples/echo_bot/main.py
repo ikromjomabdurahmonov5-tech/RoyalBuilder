@@ -8,7 +8,7 @@ from aiogram.filters import CommandStart
 from aiogram.types import Message
 
 TOKEN = os.environ["BOT_TOKEN"]
-OWNER = int(os.environ.get("OWNER_ID", "0"))
+ADMINS = {int(x) for x in os.environ.get("ADMIN_IDS", "").split(",") if x.strip()}
 GREETING = os.environ.get("GREETING", "Salom! Men echo botman.")
 CHANNELS = [c for c in os.environ.get("FORCED_CHANNELS", "").split(",") if c]
 dp = Dispatcher()
@@ -28,7 +28,7 @@ async def subscribed(bot: Bot, user_id: int) -> bool:
 async def start(m: Message, bot: Bot):
     if not await subscribed(bot, m.from_user.id):
         return await m.answer("Avval kanallarga a'zo bo'ling: " + ", ".join(CHANNELS))
-    await m.answer(GREETING + ("\nSiz bot egasisiz." if m.from_user.id == OWNER else ""))
+    await m.answer(GREETING + ("\nSiz bot egasisiz." if m.from_user.id in ADMINS else ""))
 
 
 @dp.message(F.text)

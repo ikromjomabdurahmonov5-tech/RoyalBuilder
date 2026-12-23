@@ -13,6 +13,7 @@ class DevIn(BaseModel):
 class CreateBotIn(BaseModel):
     template_id: int
     token: str
+    admin_id: int | None = Field(None, ge=10000, le=999999999999999)
 
 
 class TicketIn(BaseModel):

@@ -1,5 +1,6 @@
 """Foydalanuvchi botlari: yaratish, boshqarish, obuna."""
 import logging
+import re
 import threading
 from datetime import timedelta
 
@@ -18,6 +19,9 @@ from .runner import RunnerError, get_runner, tpl_dir
 
 log = logging.getLogger("botsvc")
 EXT_DAYS = 30
+# shablon .env ichida admin yozilishi mumkin bo'lgan nomlar
+ONE_ADMIN_KEYS = ("ADMIN_ID", "OWNER_ID", "ADMIN", "ADMIN_USER_ID")
+MANY_ADMIN_KEYS = ("ADMIN_IDS", "ADMINS", "SUPER_ADMIN_IDS")
 
 
 def spawn(fn, *a):
@@ -66,8 +70,15 @@ def forced_for(db, bot_id: int) -> list[str]:
 def build_env(db, bot: Bot, tpl: BotTemplate) -> dict:
     owner = db.get(User, bot.owner_id)
     env = parse_env(tpl_dir(tpl.id) / ".env")
+    admin = bot.admin_id or owner.tg_id
+    ids = [str(admin)]
+    for key in (*ONE_ADMIN_KEYS, *MANY_ADMIN_KEYS, "SUPER_ADMIN_ID"):
+        ids += re.findall(r"\d{5,}", env.get(key, ""))
+    all_admins = ",".join(dict.fromkeys(ids))
+    env.update({key: all_admins for key in MANY_ADMIN_KEYS if key in env})
+    env.update({key: admin for key in ONE_ADMIN_KEYS if key in env})
     tok = decrypt(bot.token_enc)
-    env.update({"BOT_TOKEN": tok, "TELEGRAM_TOKEN": tok, "API_TOKEN": tok, "OWNER_ID": owner.tg_id, "ADMIN_ID": owner.tg_id,
+    env.update({"BOT_TOKEN": tok, "TELEGRAM_TOKEN": tok, "API_TOKEN": tok, "OWNER_ID": admin, "ADMIN_ID": admin, "ADMIN_IDS": all_admins,
                 "BOT_ID": bot.id, "PLATFORM_NAME": platform.get_setting(db, "platform_name"),
                 "FORCED_CHANNELS": ",".join(forced_for(db, bot.id))})
     return env
@@ -132,7 +143,7 @@ def _first_start(bot_id: int, price: int, was_free: bool):
         db.close()
 
 
-def create_bot(db, user: User, template_id: int, token: str) -> Bot:
+def create_bot(db, user: User, template_id: int, token: str, admin_id: int | None = None) -> Bot:
     token = (token or "").strip()
     if not TOKEN_RE.match(token):
         raise AppError("Token formati noto'g'ri. @BotFather bergan tokenni to'liq yuboring")
@@ -153,7 +164,7 @@ def create_bot(db, user: User, template_id: int, token: str) -> Bot:
     if was_free:
         u.free_bot_used = True
     now = utcnow()
-    bot = Bot(owner_id=u.id, template_id=tpl.id, token_enc=encrypt(token), token_hash=th, username=me.get("username", ""),
+    bot = Bot(owner_id=u.id, template_id=tpl.id, token_enc=encrypt(token), token_hash=th, admin_id=admin_id or user.tg_id, username=me.get("username", ""),
               name=me.get("first_name", "") or me.get("username", ""), status="starting",
               trial_until=now + timedelta(days=tpl.trial_days) if tpl.trial_days > 0 else now)
     db.add(bot)
