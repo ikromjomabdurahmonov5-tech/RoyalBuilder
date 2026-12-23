@@ -63,12 +63,11 @@ def https_url(path: str = "") -> str | None:
 
 
 def menu_kb(is_admin: bool) -> ReplyKeyboardMarkup:
-    web, adm = https_url("/"), https_url("/admin")
     rows = [[KeyboardButton(text=B_MAKE), KeyboardButton(text=B_BOTS)], [KeyboardButton(text=B_ME), KeyboardButton(text=B_TOPUP)],
             [KeyboardButton(text=B_REF), KeyboardButton(text=B_GUIDE)],
-            [KeyboardButton(text=B_HELP), KeyboardButton(text=B_WEB, web_app=WebAppInfo(url=web)) if web else KeyboardButton(text=B_WEB)]]
+            [KeyboardButton(text=B_HELP), KeyboardButton(text=B_WEB)]]
     if is_admin:
-        rows.append([KeyboardButton(text=B_ADMIN, web_app=WebAppInfo(url=adm)) if adm else KeyboardButton(text=B_ADMIN)])
+        rows.append([KeyboardButton(text=B_ADMIN)])
     return ReplyKeyboardMarkup(keyboard=rows, resize_keyboard=True)
 
 
