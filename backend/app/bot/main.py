@@ -12,6 +12,7 @@ from aiogram.types import ErrorEvent
 from ..config import settings
 from ..database import init_db
 from ..errors import AppError
+from .admin_panel import adm
 from .handlers import router
 
 log = logging.getLogger("mainbot")
@@ -51,7 +52,9 @@ async def on_error(event: ErrorEvent):
 
 def build_dispatcher(storage=None) -> Dispatcher:
     dp = Dispatcher(storage=storage or make_storage())
-    router._parent_router = None  # bir nechta Dispatcher yaratilganda (testlar) router qayta ulanishi uchun
+    for r in (adm, router):
+        r._parent_router = None  # bir nechta Dispatcher yaratilganda (testlar) router qayta ulanishi uchun
+    dp.include_router(adm)  # admin panel birinchi: «🛠 Admin panel» tugmasi shu yerda ushlanadi
     dp.include_router(router)
     dp.errors.register(on_error)
     return dp

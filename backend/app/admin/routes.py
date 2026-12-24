@@ -16,7 +16,7 @@ from ..errors import AppError
 from ..models import (Admin, AuditLog, Bot, BotTemplate, Broadcast, ForcedChannel, Payment, Referral, Ticket, TicketMessage,
                       Transaction, User, utcnow)
 from ..schemas import AdminIn, AdjustIn, BlockIn, DaysIn, ForcedIn, RejectIn, ReplyIn, SettingsIn
-from ..services import billing, botsvc, broadcast, forced, platform, telegram
+from ..services import adminops, billing, botsvc, broadcast, forced, platform, telegram
 from ..services.notify import notify
 from ..services.runner import get_runner, tpl_dir
 
@@ -30,37 +30,9 @@ def admin_me(ctx=Depends(any_admin)):
 
 
 # ---------- statistika ----------
-def _count(db, model, *where):
-    return db.scalar(select(func.count()).select_from(model).where(*where)) or 0
-
-
-def _sum(db, col, *where):
-    return db.scalar(select(func.coalesce(func.sum(col), 0)).where(*where)) or 0
-
-
 @router.get("/stats")
 def stats(ctx=Depends(need("stats")), db=Depends(get_db)):
-    now, today = utcnow(), platform.day_start_utc()
-    live = Bot.deleted == False  # noqa: E712
-    ok = Payment.status == "approved"
-    series, income = [], {}
-    for i in range(13, -1, -1):
-        a = today - timedelta(days=i)
-        b = a + timedelta(days=1)
-        series.append({"date": (a + timedelta(hours=settings.TZ_OFFSET)).strftime("%d.%m"),
-                       "users": _count(db, User, User.created_at >= a, User.created_at < b),
-                       "income": _sum(db, Payment.amount, ok, Payment.decided_at >= a, Payment.decided_at < b)})
-    return {
-        "users_total": _count(db, User), "users_today": _count(db, User, User.created_at >= today),
-        "users_active": _count(db, User, User.last_seen >= now - timedelta(days=7)),
-        "bots_total": _count(db, Bot, live), "bots_running": _count(db, Bot, live, Bot.status == "running"),
-        "bots_stopped": _count(db, Bot, live, Bot.status.in_(("stopped", "expired", "error"))),
-        "bots_trial": _count(db, Bot, live, Bot.paid_until == None, Bot.trial_until > now),  # noqa: E711
-        "income_total": _sum(db, Payment.amount, ok), "income_today": _sum(db, Payment.amount, ok, Payment.decided_at >= today),
-        "payments_pending": _count(db, Payment, Payment.status == "pending"),
-        "payments_pending_sum": _sum(db, Payment.amount, Payment.status == "pending"),
-        "tickets_open": _count(db, Ticket, Ticket.status == "open"),
-        "runtime": get_runner().name, "isolated": get_runner().isolated, "series": series}
+    return adminops.stats(db)
 
 
 # ---------- bot shablonlari ----------
@@ -91,31 +63,12 @@ async def _read(f: UploadFile | None, limit=1_000_000):
 
 
 async def _save_files(t: BotTemplate, main_py, env_file, reqs, image) -> bool:
-    d = tpl_dir(t.id)
-    d.mkdir(parents=True, exist_ok=True)
-    code_changed = False
-    m, e, r, im = await _read(main_py), await _read(env_file), await _read(reqs), await _read(image, 3_000_000)
-    if m is not None:
-        try:
-            compile(m.decode("utf-8-sig"), "main.py", "exec")
-        except (SyntaxError, UnicodeDecodeError) as ex:
-            raise AppError(f"main.py da xato: {ex}")
-        (d / "main.py").write_bytes(m)
-        code_changed = True
-    if r is not None:
-        (d / "requirements.txt").write_bytes(r)
-        code_changed = True
-    if e is not None:
-        (d / ".env").write_bytes(e)
-    if im is not None:
-        if not im.startswith((b"\xff\xd8\xff", b"\x89PNG\r\n", b"RIFF")):
-            raise AppError("Rasm JPG, PNG yoki WEBP bo'lsin")
-        for old in d.glob("image.*"):
-            old.unlink()
-        name = "image" + (".png" if im.startswith(b"\x89PNG") else ".jpg")
-        (d / name).write_bytes(im)
-        t.image = name
-    return code_changed
+    changed = False
+    for kind, f, lim in (("main", main_py, 1_000_000), ("env", env_file, 1_000_000), ("requirements", reqs, 1_000_000), ("image", image, 3_000_000)):
+        data = await _read(f, lim)
+        if data is not None:
+            changed = adminops.put_template_file(t, kind, data) or changed
+    return changed
 
 
 @router.get("/templates")
@@ -128,8 +81,8 @@ def templates(ctx=Depends(need("templates")), db=Depends(get_db)):
     return out
 
 
-def _features(raw: str) -> list:
-    return [x.strip() for x in raw.replace("\r", "").replace(",", "\n").split("\n") if x.strip()][:12]
+_features = adminops.features_list
+_count, _sum = adminops._count, adminops._sum
 
 
 @router.post("/templates")
@@ -273,12 +226,7 @@ def bot_action(bid: int, action: str, days: DaysIn | None = None, ctx=Depends(ne
         botsvc.start_bot(db, bot)
     elif action == "extend":
         n = days.days if days else 30
-        base = max(utcnow(), botsvc.effective_until(bot) or utcnow())
-        bot.paid_until, bot.reminded_for = base + timedelta(days=n), ""
-        was_expired = bot.status == "expired"
-        if was_expired:
-            bot.status = "starting"
-        db.commit()
+        was_expired = adminops.extend_free(db, bot, n)
         notify(db, db.get(User, bot.owner_id), "Obuna uzaytirildi", f"{bot.name}: +{n} kun (admin)", "bots")
         if was_expired:
             botsvc.spawn(botsvc._start_bg, bot.id)
@@ -378,20 +326,7 @@ def _fc_view(c: ForcedChannel) -> dict:
     return {"id": c.id, "chat": c.chat, "title": c.title, "bot_id": c.bot_id, "url": forced.link_of(c.chat)}
 
 
-def _norm_chat(chat: str) -> str:
-    chat = chat.strip().replace("https://t.me/", "@").replace("t.me/", "@")
-    if not (chat.startswith("@") or chat.lstrip("-").isdigit()):
-        chat = "@" + chat
-    return chat
-
-
-def _verify(chat: str) -> str:
-    if not settings.MAIN_BOT_TOKEN:
-        return ""
-    try:
-        return telegram.chat_info(chat).get("title", "")
-    except telegram.TgError:
-        raise AppError("Kanal topilmadi yoki asosiy bot kanalda admin emas. Botni kanalga admin qiling")
+_norm_chat, _verify = forced.norm_chat, forced.verify
 
 
 @router.get("/forced")
@@ -401,15 +336,8 @@ def forced_list(ctx=Depends(need("forced")), db=Depends(get_db)):
 
 @router.post("/forced")
 def forced_add(body: ForcedIn, ctx=Depends(need("forced")), db=Depends(get_db)):
-    chat = _norm_chat(body.chat)
-    if body.bot_id and not db.get(Bot, body.bot_id):
-        raise AppError("Bot topilmadi", 404)
-    if db.scalar(select(ForcedChannel).where(ForcedChannel.chat == chat, ForcedChannel.bot_id == body.bot_id)):
-        raise AppError("Bu kanal allaqachon qo'shilgan")
-    c = ForcedChannel(chat=chat, title=(body.title or _verify(chat))[:100], bot_id=body.bot_id)
-    db.add(c)
-    db.commit()
-    platform.audit(db, ctx.tg_id, "forced-add", chat)
+    c = forced.add(db, body.chat, body.title, body.bot_id)
+    platform.audit(db, ctx.tg_id, "forced-add", c.chat)
     return _fc_view(c)
 
 

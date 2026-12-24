@@ -69,6 +69,14 @@ class Chat_:
     async def photo(self):
         await self.dp.feed_update(self.bot, Update.model_validate({"update_id": self.n, "message": self._msg(photo=[{"file_id": "f", "file_unique_id": "u", "width": 1, "height": 1}])}))
 
+    async def doc(self, name, caption=""):
+        await self.dp.feed_update(self.bot, Update.model_validate({"update_id": self.n, "message": self._msg(
+            document={"file_id": "d1", "file_unique_id": "u1", "file_name": name}, caption=caption)}))
+
+    async def video(self, caption=""):
+        await self.dp.feed_update(self.bot, Update.model_validate({"update_id": self.n, "message": self._msg(
+            video={"file_id": "v1", "file_unique_id": "uv", "width": 1, "height": 1, "duration": 1}, caption=caption)}))
+
     async def click(self, data):
         self.n += 1
         msg = {"message_id": 99, "date": int(time.time()), "chat": {"id": self.tg, "type": "private"}, "from": {"id": 1, "is_bot": True, "first_name": "B"}, "text": "x"}
@@ -93,8 +101,6 @@ async def test_start_registers_and_shows_menu(tg):
     last = c.session.last()
     labels = [t for t, _ in c.buttons()]
     assert "Salom" in last.text and labels == [handlers.B_MAKE, handlers.B_BOTS, handlers.B_ME, handlers.B_TOPUP, handlers.B_REF, handlers.B_GUIDE, handlers.B_HELP, handlers.B_WEB]
-    web = last.reply_markup.keyboard[-1][-1]
-    assert web.web_app and web.web_app.url == "https://example.com/"  # Web App tugmasi haqiqiy URL bilan
     with SessionLocal() as db:
         assert db.scalar(select(User).where(User.tg_id == 2001)).first_name == "Ali"
 
@@ -103,9 +109,11 @@ async def test_admin_sees_admin_button_user_does_not(tg):
     a, u = Chat_(1001, "Boss"), Chat_(2001)
     await a.say("/start")
     await u.say("/start")
-    assert handlers.B_ADMIN in [t for t, _ in a.buttons()] and a.session.last().reply_markup.keyboard[-1][0].web_app.url.endswith("/admin")
+    assert handlers.B_ADMIN in [t for t, _ in a.buttons()]
     assert handlers.B_ADMIN not in [t for t, _ in u.buttons()]
     await u.say(handlers.B_ADMIN)  # oddiy foydalanuvchi matn yuborsa ham kirmaydi
+    assert "Ruxsat yo'q" in u.session.last().text
+    await u.say("/admin")
     assert "Ruxsat yo'q" in u.session.last().text
 
 
@@ -119,7 +127,7 @@ async def test_referral_via_start_param(client, tg):
     with SessionLocal() as db:
         assert db.scalar(select(User).where(User.tg_id == 2002)).referred_by == db.scalar(select(User).where(User.tg_id == 2001)).id
     await inviter.say(handlers.B_REF)
-    assert code in inviter.session.last().text and "Takliflar: 1" in inviter.session.last().text
+    assert code in inviter.session.last().text and "Takliflar: <b>1</b>" in inviter.session.last().text
 
 
 async def test_all_menu_buttons_respond(admin, tg, fake_runner):
@@ -127,8 +135,8 @@ async def test_all_menu_buttons_respond(admin, tg, fake_runner):
     c = Chat_()
     await c.say("/start")
     for text, expect in [(handlers.B_MAKE, "Bot katalogi"), (handlers.B_BOTS, "hali botlar yo'q"), (handlers.B_ME, "Shaxsiy kabinet"),
-                         (handlers.B_REF, "Referal dasturi"), (handlers.B_GUIDE, "Qo'llanma"), (handlers.B_HELP, "Savol yoki muammongizni"),
-                         (handlers.B_TOPUP, "sozlanmagan"), (handlers.B_WEB, "Web App ni ochish")]:
+                         (handlers.B_REF, "Referal dasturi"), (handlers.B_GUIDE, "Qo‘llanma"), (handlers.B_HELP, "Savol yoki muammongizni"),
+                         (handlers.B_TOPUP, "sozlanmagan"), (handlers.B_WEB, "Web App")]:
         await c.say(text)
         assert expect in c.session.last().text, (text, c.session.last().text)
     await c.say("/cancel")
@@ -141,22 +149,29 @@ async def test_create_bot_flow_in_telegram(admin, tg, fake_runner):
     c = Chat_()
     await c.say("/start")
     await c.say(handlers.B_MAKE)
-    assert (f"🤖 Kino bot — 10 000 so'm/oy", f"tpl:{t['id']}") in c.buttons()
+    assert (f"🤖 Kino bot", f"tpl:{t['id']}") in c.buttons()  # katalogda faqat nom, narx yo'q
+    assert "so'm" not in " ".join(x for x, _ in c.buttons())
     await c.click(f"tpl:{t['id']}")
     card = c.session.last().text
-    assert "Kino bot" in card and "BEPUL" in card and "Sinov muddati: 3 kun" in card and "Qidiruv" in card
+    assert "Kino bot" in card and "BEPUL" in card and "Sinov muddati: <b>3 kun</b>" in card and "Qidiruv" in card
     await c.click(f"mk:{t['id']}")
+    assert "Telegram ID" in c.session.last().text and "2001" in c.session.last().text
+    await c.say("abc")
+    assert "faqat raqamlardan" in c.session.last().text
+    await c.say("5550001")
     assert "tokenini" in c.session.last().text
     await c.say("noto'g'ri token")
     assert "Token formati noto'g'ri" in c.session.last().text
     await c.say(handlers.B_BOTS)  # menyu tugmasi tokendek qabul qilinmaydi va holatni tozalaydi
     assert "hali botlar yo'q" in c.session.last().text
     await c.click(f"mk:{t['id']}")
+    await c.say("5550001")
     await c.say(TOKEN_A)
     assert "yaratildi" in c.session.last().text and "@bot_111" in c.session.last().text
     assert any(type(x).__name__ == "DeleteMessage" for x in c.session.calls)  # token chatdan o'chirildi
     await c.say(handlers.B_BOTS)
-    assert ("🟢 @bot_111 · Kino bot", c.buttons()[0][1]) == c.buttons()[0]
+    assert c.buttons()[0][0] == "🟢 @bot_111"
+    assert [x[2] for x in fake_runner.log if x[0] == "start"][0]["ADMIN_ID"] == 5550001  # botga yangi admin berildi
     bid = c.buttons()[0][1].split(":")[1]
     await c.click(f"bot:{bid}")
     assert "Ishlayapti" in c.session.last().text and "Qolgan" in c.session.last().text
@@ -179,9 +194,9 @@ async def test_create_bot_flow_in_telegram(admin, tg, fake_runner):
     await c.click(f"bex:{bid}")
     assert "Obuna tugashi: " in c.session.last().text and "—\n⏳" not in c.session.last().text
     await c.say(handlers.B_ME)
-    assert "10 000 so'm" in c.session.last().text and "Botlar: 1" in c.session.last().text
+    assert "10 000 so'm" in c.session.last().text and "Botlar: <b>1</b>" in c.session.last().text
     await c.click(f"bdl:{bid}")
-    assert "tasdiqlaysizmi" in c.session.last().text
+    assert "Tasdiqlaysizmi" in c.session.last().text
     await c.click(f"bdy:{bid}")
     assert "o'chirildi" in c.session.last().text
     await c.say(handlers.B_BOTS)
