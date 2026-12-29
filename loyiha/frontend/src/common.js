@@ -36,10 +36,24 @@ const row = (...x) => `<div class="row">${x.join("")}</div>`;
 const list = (items, fn) => items.length ? items.map(fn).join("") : card("Hozircha bo'sh");
 const show = html => { $("#main").innerHTML = html; };
 
+// Qor, mavzu va qor tugmasi
+const root = document.documentElement.classList;
+const save = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+try { if (localStorage.light === "1") root.add("light"); if (localStorage.nosnow === "1") root.add("nosnow"); } catch {}
+$("#theme").onclick = () => save("light", +root.toggle("light"));
+$("#snow").onclick = () => save("nosnow", +root.toggle("nosnow"));
+for (let i = 0; i < 45; i++) {
+  const f = document.createElement("i"), r = Math.random;
+  f.className = "flake"; f.textContent = i % 6 ? "•" : "❄";
+  f.style.cssText = `left:${r() * 100}vw;font-size:${8 + r() * 12}px;animation-duration:${8 + r() * 10}s;animation-delay:-${r() * 18}s`;
+  document.body.append(f);
+}
+const icons = { "Bosh sahifa": "🏠", "Katalog": "🤖", "Botlarim": "📋", "Hamyon": "💳", "Referal": "🎁", "Xabarlar": "🔔", "Yordam": "🎧" };
+
 let pages = {}, current = "";
 async function go(name) {
   current = name; actions = [];
-  $("#nav").innerHTML = Object.keys(pages).map(n => `<button class="${n === name ? "on" : ""}" data-a="${actions.push(() => go(n)) - 1}">${n}</button>`).join("");
+  $("#nav").innerHTML = Object.keys(pages).map(n => `<button class="${n === name ? "on" : ""}" data-a="${actions.push(() => go(n)) - 1}">${icons[n] || ""} ${n}</button>`).join("");
   show("Yuklanmoqda…");
   try { await pages[name](); } catch (x) { show(card(esc(x.message))); }
 }

@@ -18,27 +18,41 @@ async function ticket(t) {
     (d.status === "closed" ? "" : `<textarea id="msg"></textarea>` + btn("Yuborish", async () => { await api(`/tickets/${t}/reply`, { text: $("#msg").value }); await ticket(t); })) + " " + btn("Orqaga", reload));
 }
 
+function tick() {
+  const el = $("#count"); if (!el) return;
+  const now = new Date(), s = Math.floor((new Date(now.getFullYear() + 1, 0, 1) - now) / 1000);
+  el.innerHTML = [[s / 86400, "KUN"], [s / 3600 % 24, "SOAT"], [s / 60 % 60, "DAQIQA"], [s % 60, "SONIYA"]].map(([v, l]) => `<span><b>${Math.floor(v)}</b>${l}</span>`).join("");
+}
+setInterval(tick, 1000);
+
 pages = {
   async "Bosh sahifa"() {
     const d = await api("/dashboard"), f = await api("/forced"), i = await api("/info");
-    show(card(`Salom, <b>${esc(d.me.first_name)}</b><p>Balans: <b>${money(d.me.balance)}</b></p>Botlar: ${d.bots_total}, ishlayapti: ${d.bots_running}` +
-      (d.me.is_admin ? row(btn("Admin panel", () => location.href = "/admin" + location.search + location.hash)) : "")) +
-      f.map(c => card(`Kanalga a'zo bo'ling: <a href="${esc(c.url)}" target="_blank">${esc(c.title || c.chat)}</a>`)).join("") +
-      (i.guide ? card(esc(i.guide)) : ""));
+    $("#title").textContent = d.me.platform_name || "Bot Factory";
+    $("#bal").hidden = false; $("#bal").textContent = money(d.me.balance); $("#bal").onclick = () => go("Hamyon");
+    const tile = (icon, label, value, page) => card(`${icon} <span class="mut">${label}</span><span class="big">${value}</span><div class="row ghost">${btn("Ochish →", () => go(page))}</div>`);
+    show(`<div class="card hero"><div class="mut">✨ SHAXSIY KABINET</div><h1>Xush kelibsiz, ${esc(d.me.first_name)}! 👋</h1><div class="mut">Telegram botingizni bir necha daqiqada yarating va boshqaring.</div>` +
+      row(btn("➕ Yangi bot yaratish", () => go("Katalog")), btn("💳 Balansni to'ldirish", () => go("Hamyon")), d.me.is_admin ? btn("⚙️ Admin panel", () => location.href = "/admin" + location.search + location.hash) : "") + `</div>` +
+      `<div class="card hero">🎄 <b>Yangi yil yaqinlashmoqda!</b><div class="count" id="count"></div></div><div class="grid">` +
+      tile("💰", "Joriy balans", money(d.me.balance), "Hamyon") + tile("🤖", "Botlarim", d.bots_total + " ta", "Botlarim") +
+      tile("🟢", "Ishlayotgan", d.bots_running + " ta", "Botlarim") + tile("🔔", "Yangi xabarlar", d.me.unread + " ta", "Xabarlar") + `</div>` +
+      f.map(c => card(`📢 Kanalga a'zo bo'ling: <a href="${esc(c.url)}" target="_blank">${esc(c.title || c.chat)}</a>`)).join("") + (i.guide ? card(esc(i.guide)) : ""));
+    tick();
   },
   async "Katalog"() {
-    show(list(await api("/templates"), t => card((t.image ? `<img src="${t.image}" alt="">` : "") + `<b>${esc(t.name)}</b><p>${esc(t.description)}</p><div class="mut">${t.features.map(esc).join(" · ")}<br>Sinov: ${t.trial_days} kun · Oyiga ${money(t.monthly_price)}</div>` + row(btn("Yaratish", () => createForm(t))))));
+    show(`<div class="grid">` + list(await api("/templates"), t => card((t.image ? `<img src="${t.image}" alt="">` : "") + `<b>${esc(t.name)}</b><p>${esc(t.description)}</p><div class="mut">${t.features.map(esc).join(" · ")}<br>Sinov: ${t.trial_days} kun · Oyiga ${money(t.monthly_price)}</div>` + row(btn("Yaratish", () => createForm(t))))) + `</div>`);
   },
   async "Botlarim"() { show(list(await api("/bots"), botCard)); },
   async "Hamyon"() {
     const w = await api("/wallet"), p = await api("/payments");
-    show(card(`Balans: <b>${money(w.balance)}</b><p>Karta: <b>${esc(w.card.card_number)}</b><br>${esc(w.card.card_holder)}</p><input id="sum" type="number" placeholder="Summa (kamida ${w.card.min})"><input id="chk" type="file" accept="image/*">` +
+    show(`<div class="grid">` + card(`<b>1. Karta rekvizitlari</b><div class="bank">UZCARD / HUMO<b>${esc(w.card.card_number)}</b>${esc(w.card.card_holder)}</div><div class="ghost">${btn("📋 Nusxa olish", () => navigator.clipboard.writeText(w.card.card_number))}</div>`) +
+      card(`<b>2. To'lovni tasdiqlash</b><div class="row ghost">${[5000, 10000, 25000, 50000, 100000].map(n => btn(n.toLocaleString("ru-RU"), () => { $("#sum").value = n; })).join("")}</div><input id="sum" type="number" placeholder="Summa (kamida ${w.card.min})"><input id="chk" type="file" accept="image/*">` +
       btn("Chek yuborish", async () => {
         const f = new FormData(), file = $("#chk").files[0];
         if (!file) throw new Error("Chek rasmini tanlang");
         f.append("amount", $("#sum").value); f.append("receipt", file);
         await api("/payments", f); reload();
-      })) + list(p, x => card(`${money(x.amount)} · ${esc(x.status)} ${esc(x.reason)}<div class="mut">${date(x.created_at)}</div>`)));
+      })) + `</div>` + list(p, x => card(`${money(x.amount)} · ${esc(x.status)} ${esc(x.reason)}<div class="mut">${date(x.created_at)}</div>`)));
   },
   async "Referal"() {
     const r = await api("/referral");

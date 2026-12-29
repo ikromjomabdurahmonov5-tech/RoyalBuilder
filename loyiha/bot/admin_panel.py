@@ -15,6 +15,7 @@ from ..errors import AppError
 from ..models import (Admin, AuditLog, Bot, BotTemplate, Broadcast, ForcedChannel, Payment, Referral, Ticket, TicketMessage,
                       Transaction, User, utcnow)
 from ..services import adminops, billing, botsvc, broadcast, forced, platform
+from ..services import botsend, tariffs
 from ..services.notify import notify
 from ..services.runner import tpl_dir
 from ..services.users import admin_ctx
@@ -272,7 +273,7 @@ async def on_tpl_document(m: Message, state: FSMContext, uid: int):
     if st == Adm.tpl_main.state and kind != "main":
         return await m.answer("⚠️ Bu <b>main.py</b> emas. Bot kodini main.py nomli fayl qilib yuboring.")
     if not kind:
-        return await m.answer("⚠️ Fayl nomi main.py, requirements.txt yoki .env bo'lsin.")
+        return await m.answer("⚠️ Fayl nomi main.py, web.py, requirements.txt yoki .env bo'lsin.")
     data = await fetch_file(m.bot, m.document)
 
     def work(db):
@@ -945,3 +946,79 @@ async def on_input(m: Message, state: FSMContext, uid: int):
     if not ctx:
         return await state.clear()
     await fn(m, state, ctx, await state.get_data())
+
+
+@adm.message(Command("hammaga"))
+async def send_to_all_bots(m: Message, uid: int):
+    text = m.text.partition(" ")[2].strip()
+
+    if not text:
+        return await m.answer("Foydalanish: /hammaga Xabar matni")
+    if await need(m, uid, "broadcast"):
+        r = await dbcall(botsend.send_all, text)
+        await m.answer(f"✅ Yuborildi: {r[0]}, xato: {r[1]}")
+
+
+@adm.message(Command("tariflar"))
+async def edit_tariffs(m: Message, uid: int):
+    if not await need(m, uid, "templates"):
+        return
+    parts = m.text.split(maxsplit=2)
+    if len(parts) < 2 or not parts[1].isdigit():
+        names = await dbcall(lambda db: [f"{t.id} — {t.name}" for t in db.query(BotTemplate).filter_by(deleted=False)])
+        return await m.answer("\n".join(names) + "\n\n/tariflar ID standart\nyoki /tariflar ID va har qatorda:\nnomi|narx|buyurtma|API|111110", parse_mode=None)
+
+    def work(db):
+        t = db.get(BotTemplate, int(parts[1]))
+        if not t:
+            raise AppError("Shablon topilmadi")
+        if len(parts) == 3:
+            t.tariffs = tariffs.parse(tariffs.STANDARD if parts[2].strip() == "standart" else parts[2])
+            db.commit()
+        return "\n\n".join(map(tariffs.card, t.tariffs or [])) or "Tarif yo'q"
+
+    try:
+        await m.answer(await dbcall(work), parse_mode=None)
+    except AppError as e:
+        await m.answer(e.message, parse_mode=None)
+
+
+@adm.message(Command("tarif"))
+async def my_tariffs(m: Message, uid: int):
+    def work(db):
+        rows = []
+        for b in db.query(Bot).filter_by(owner_id=uid, deleted=False):
+            if db.get(BotTemplate, b.template_id).tariffs:
+                rows.append([btn(f"🤖 {b.name}", f"tf:{b.id}")])
+        return rows
+
+    rows = await dbcall(work)
+    await m.answer("Botni tanlang:" if rows else "Tarifli botingiz yo'q.", reply_markup=ikb(rows) if rows else None)
+
+
+@adm.callback_query(F.data.regexp(r"^t[fcb]:"))
+async def tariff_click(c: CallbackQuery, uid: int):
+    kind, *n = c.data.split(":")
+    n = [int(x) for x in n]
+
+    def work(db):
+        b = db.get(Bot, n[0])
+        if not b or b.owner_id != uid or b.deleted:
+            raise AppError("Bot topilmadi")
+        items = db.get(BotTemplate, b.template_id).tariffs or []
+        if kind == "tf":
+            now = b.tariff["name"] if b.tariff else "yo'q"
+            return (f"Joriy tarif: {now}\n\n" + "\n\n".join(map(tariffs.card, items)),
+                    [[btn(f"{t['name']} — {money(t['price'])}", f"tc:{b.id}:{i}")] for i, t in enumerate(items)])
+        if kind == "tc":
+            t = items[n[1]]
+            return tariffs.card(t) + "\n\nSotib olasizmi?", [[btn("✅ Tasdiqlash", f"tb:{b.id}:{n[1]}:{t['price']}")]]
+        until = tariffs.buy(db, uid, b.id, n[1], n[2])
+        return f"✅ Tarif faollashdi: {until:%d.%m.%Y} gacha", []
+
+    try:
+        text, rows = await dbcall(work)
+    except (AppError, IndexError) as e:
+        return await c.answer(getattr(e, "message", "Tarif topilmadi"), show_alert=True)
+    await c.answer()
+    await c.message.answer(text, reply_markup=ikb(rows) if rows else None, parse_mode=None)
