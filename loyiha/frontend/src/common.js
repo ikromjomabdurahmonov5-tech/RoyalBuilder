@@ -61,7 +61,16 @@ const reload = () => go(current);
 
 async function login() {
   const dev = new URLSearchParams(location.search).get("dev");
-  if (!tg?.initData && !dev) throw new Error("Bu sahifani Telegram bot ichidagi Web App tugmasi orqali oching.");
-  const d = await api(tg?.initData ? "/auth/telegram" : "/auth/dev", tg?.initData ? { init_data: tg.initData } : { tg_id: +dev });
-  token = d.token; return d.user;
+  // initData: Telegram skriptidan, bo'lmasa to'g'ridan-to'g'ri manzildagi #tgWebAppData dan
+  const init = tg?.initData || new URLSearchParams(location.hash.slice(1)).get("tgWebAppData") || "";
+  if (init || dev) {
+    const d = await api(init ? "/auth/telegram" : "/auth/dev", init ? { init_data: init } : { tg_id: +dev });
+    token = d.token;
+    try { sessionStorage.token = token; } catch {}
+    return d.user;
+  }
+  // Asosiy sahifadan /admin ga o'tganda saqlangan sessiya ishlatiladi
+  try { token = sessionStorage.token || ""; } catch {}
+  if (token) return api("/me");
+  throw new Error("Bu sahifani Telegram bot ichidagi Web App tugmasi orqali oching. (platforma: " + (tg?.platform || "skript yuklanmadi") + ")");
 }
