@@ -522,3 +522,28 @@ def settings_set(body: SettingsIn, ctx=Depends(need("settings")), db=Depends(get
 def logs(ctx=Depends(need("settings")), db=Depends(get_db)):
     return [{"admin": a.admin_tg, "action": a.action, "detail": a.detail, "created_at": a.created_at}
             for a in db.scalars(select(AuditLog).order_by(AuditLog.id.desc()).limit(150))]
+
+
+@router.get("/bots/{bid}/avatar")
+def admin_bot_avatar(bid: int, ctx=Depends(need("bots")), db=Depends(get_db)):
+    from ..services import botsvc
+    from ..services.avatar import avatar_file
+    path = avatar_file(botsvc.get_bot(db, bid))
+    if not path:
+        raise AppError("Rasm yo'q", 404)
+    return FileResponse(path, media_type="image/jpeg")
+
+
+@router.get("/chart")
+def chart(ctx=Depends(need("stats")), db=Depends(get_db)):
+    from ..models import Bot, Payment, User, utcnow
+    today = utcnow().replace(hour=0, minute=0, second=0, microsecond=0)
+    out = []
+    for i in range(6, -1, -1):
+        a = today - timedelta(days=i)
+        day = lambda col: (col >= a, col < a + timedelta(days=1))
+        out.append({"day": a.strftime("%d.%m"),
+                    "users": db.scalar(select(func.count(User.id)).where(*day(User.created_at))),
+                    "bots": db.scalar(select(func.count(Bot.id)).where(*day(Bot.created_at))),
+                    "income": db.scalar(select(func.coalesce(func.sum(Payment.amount), 0)).where(Payment.status == "approved", *day(Payment.created_at)))})
+    return out

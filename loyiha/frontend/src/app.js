@@ -1,8 +1,21 @@
-const botCard = b => card(`<b>${esc(b.name)}</b> @${esc(b.username)}<div class="mut">${esc(b.template)} · ${esc(b.status)} · ${b.days_left} kun qoldi</div>${b.last_error ? `<div>⚠️ ${esc(b.last_error)}</div>` : ""}` +
-  row(...[["start", "▶️"], ["stop", "⏹"], ["restart", "🔄"], ["extend", "Uzaytirish"], ["delete", "🗑"]].map(([a, l]) => btn(l, async () => {
-    if ((a === "delete" || a === "extend") && !confirm("Tasdiqlaysizmi?")) return;
-    await post(`/bots/${b.id}/${a}`); reload();
-  })), btn("Log", async () => show(card(`<pre>${esc((await api(`/bots/${b.id}/logs`)).logs)}</pre>`) + btn("Orqaga", reload)))));
+const botCard = b => `<div class="card tap" data-a="${actions.push(() => botPage(b.id)) - 1}">${avatar(b)}<div class="grow"><b>${esc(b.name)}</b><div class="mut">@${esc(b.username)}</div>${badge(b.status)}</div><span>›</span></div>`;
+
+async function botPage(id) {
+  const b = await api("/bots/" + id);
+  const run = (a, label, ask) => btn(label, async () => {
+    if (ask && !confirm(ask)) return;
+    await post(`/bots/${id}/${a}`);
+    if (a === "delete") return go("Botlarim");
+    await botPage(id);
+  });
+  const info = (k, v) => `<div class="line"><span class="mut">${k}</span><b>${v}</b></div>`;
+  show(`<div class="ghost">${btn("← Botlarim", () => go("Botlarim"))}</div>` +
+    `<div class="card hero center">${avatar(b)}<h1>${esc(b.name)}</h1><a href="https://t.me/${esc(b.username)}" target="_blank">@${esc(b.username)}</a><div>${badge(b.status)}</div></div>` +
+    (b.last_error ? card(`⚠️ <b>Xato</b><pre>${esc(b.last_error)}</pre>`) : "") +
+    card(info("Shablon", esc(b.template)) + info("Tarif", b.is_trial ? "Sinov" : "Pullik") + info("Qolgan", b.days_left + " kun") + info("Tugaydi", date(b.until)) + info("Yaratilgan", date(b.created_at)) + info("Oylik narx", money(b.monthly_price))) +
+    card(`<b>Boshqaruv</b><div class="grid two">${run("start", "▶️ Ishga tushirish")}${run("stop", "⏹ To'xtatish")}${run("restart", "🔄 Qayta yoqish")}${run("extend", "➕ Uzaytirish", "Obuna uzaytirilsinmi?")}` +
+      btn("📄 Loglar", async () => show(`<div class="ghost">${btn("← Orqaga", () => botPage(id))}</div>` + card(`<pre>${esc((await api(`/bots/${id}/logs`)).logs)}</pre>`))) + run("delete", "🗑 O'chirish", "Bot butunlay o'chirilsinmi?") + `</div>`));
+}
 
 function createForm(t) {
   show(card(`<b>${esc(t.name)}</b><input id="tok" placeholder="BotFather bergan token"><input id="adm" type="number" placeholder="Admin Telegram ID (ixtiyoriy)">` +

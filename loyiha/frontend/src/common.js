@@ -48,7 +48,18 @@ for (let i = 0; i < 45; i++) {
   f.style.cssText = `left:${r() * 100}vw;font-size:${8 + r() * 12}px;animation-duration:${8 + r() * 10}s;animation-delay:-${r() * 18}s`;
   document.body.append(f);
 }
-const icons = { "Bosh sahifa": "🏠", "Katalog": "🤖", "Botlarim": "📋", "Hamyon": "💳", "Referal": "🎁", "Xabarlar": "🔔", "Yordam": "🎧" };
+const icons = { "Bosh sahifa": "🏠", "Katalog": "🤖", "Botlarim": "📋", "Hamyon": "💳", "Referal": "🎁", "Xabarlar": "🔔", "Yordam": "🎧", "Statistika": "📊", "Shablonlar": "🧩", "Userlar": "👥", "Botlar": "🤖", "To'lovlar": "💳", "Reklama": "📣", "Majburiy obuna": "📢", "Murojaatlar": "🎧", "Sozlamalar": "⚙️", "Adminlar": "🛡" };
+
+const STATUS = { running: "🟢 Ishlayapti", stopped: "⏸ To'xtatilgan", starting: "🟡 Ishga tushmoqda", expired: "⌛ Muddati tugagan", error: "🔴 Xato" };
+const badge = s => `<span class="badge ${esc(s)}">${STATUS[s] || esc(s)}</span>`;
+const avatar = (b, base = "") => `<span class="ava" data-ava="${base}/bots/${b.id}/avatar">${esc((b.name || "?")[0].toUpperCase())}</span>`;
+const avaCache = {};
+new MutationObserver(() => document.querySelectorAll("[data-ava]").forEach(async el => {
+  const u = el.dataset.ava; el.removeAttribute("data-ava");
+  avaCache[u] ||= raw(u).then(r => r.blob()).then(x => URL.createObjectURL(x)).catch(() => "");
+  const src = await avaCache[u];
+  if (src) el.innerHTML = `<img src="${src}" alt="">`;
+})).observe($("#main"), { childList: true, subtree: true });
 
 let pages = {}, current = "";
 async function go(name) {

@@ -12,6 +12,7 @@ from ..models import (Bot, BotTemplate, Notification, Payment, Referral, Ticket,
                       utcnow)
 from ..schemas import CreateBotIn, DevIn, InitIn, ReplyIn, ThemeIn, TicketIn
 from ..security import make_token, verify_init_data
+from ..services.avatar import avatar_file
 from ..services import billing, botsvc, forced, limits, platform
 from ..services.billing import card_info, ref_link
 from ..services.runner import tpl_dir
@@ -177,6 +178,14 @@ def bot_action(bid: int, action: str, user: User = Depends(current_user), db=Dep
     else:
         raise AppError("Noma'lum amal", 404)
     return _views(db, [bot])[0]
+
+
+@router.get("/bots/{bid}/avatar")
+def bot_avatar(bid: int, user: User = Depends(current_user), db=Depends(get_db)):
+    path = avatar_file(botsvc.get_bot(db, bid, user))
+    if not path:
+        raise AppError("Rasm yo'q", 404)
+    return FileResponse(path, media_type="image/jpeg")
 
 
 @router.get("/bots/{bid}/logs")
