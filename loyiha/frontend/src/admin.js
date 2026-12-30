@@ -56,10 +56,10 @@ const all = {
       list(p, x => card(`<b>${money(x.amount)}</b> · ${esc(x.user.name)} (${x.user.tg_id})` + row(btn("Chek", () => receipt(x.id)), act("✅ Tasdiqlash", `/payments/${x.id}/approve`, "Tasdiqlansinmi?"),
         btn("❌ Rad etish", async () => { const r = prompt("Sabab"); if (r !== null) { await api(`${A}/payments/${x.id}/reject`, { reason: r }); reload(); } })))));
   }],
-  broadcast: ["Reklama", async () => show(card(`<textarea id="text" placeholder="Reklama matni"></textarea><input id="media" type="file" accept="image/*,video/mp4">` +
-    btn("Qoralama yaratish", async () => { const f = new FormData(), m = $("#media").files[0]; f.append("text", val("text")); if (m) f.append("media", m); await api(A + "/broadcasts", f); reload(); })) +
+  broadcast: ["Reklama", async () => show(card(`<select id="target"><option value="bots">Yaratilgan BARCHA botlar foydalanuvchilariga</option><option value="all">Faqat asosiy bot foydalanuvchilariga</option></select><textarea id="text" placeholder="Reklama matni"></textarea><input id="media" type="file" accept="image/*,video/mp4">` +
+    btn("Qoralama yaratish", async () => { const f = new FormData(), m = $("#media").files[0]; f.append("text", val("text")); f.append("target", val("target")); if (m) f.append("media", m); await api(A + "/broadcasts", f); reload(); })) +
     list(await api(A + "/broadcasts"), b => card(`${esc(b.text)}<div class="mut">${esc(b.status)} · ${b.sent}/${b.total}</div>` + row(act("Sinov", `/broadcasts/${b.id}/preview`), act("Yuborish", `/broadcasts/${b.id}/start`, "Hammaga yuborilsinmi?"), act("To'xtatish", `/broadcasts/${b.id}/stop`)))))],
-  forced: ["Majburiy obuna", async () => show(card(field("chat", "Kanal (@username)") + field("ttl", "Nomi") + btn("Qo'shish", async () => { await api(A + "/forced", { chat: val("chat"), title: val("ttl") }); reload(); })) +
+  forced: ["Majburiy obuna", async () => show(card(`<b>Kanal barcha botlarga birdaniga qo'shiladi.</b><div class="mut">Avval asosiy botni kanalga admin qiling.</div>` + field("chat", "Kanal (@username)") + field("ttl", "Nomi") + btn("Qo'shish", async () => { await api(A + "/forced", { chat: val("chat"), title: val("ttl") }); reload(); })) +
     list(await api(A + "/forced"), c => card(`${esc(c.title)} ${esc(c.chat)}` + row(act("O'chirish", `/forced/${c.id}`, "O'chirilsinmi?", "DELETE")))))],
   support: ["Murojaatlar", async () => show(list(await api(A + "/tickets"), t => card(`${esc(t.subject)} · ${esc(t.user)}` + row(btn("Ochish", () => ticket(t.id))))))],
   settings: ["Sozlamalar", async () => {

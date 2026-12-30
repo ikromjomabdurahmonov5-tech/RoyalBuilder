@@ -76,9 +76,10 @@ def chat_info(chat: str, token: str | None = None) -> dict:
     return call(token or settings.MAIN_BOT_TOKEN, "getChat", {"chat_id": chat})
 
 
-def deliver(chat_id: int, bc) -> str:
+def deliver(chat_id: int, bc, token: str | None = None) -> str:
     """Reklamani bitta foydalanuvchiga yuboradi. Media file_id qaytadi (keyingi yuborishlar uchun)."""
-    tok = settings.MAIN_BOT_TOKEN
+    tok = token or settings.MAIN_BOT_TOKEN
+    file_id = "" if token else bc.media_file_id  # file_id faqat o'zini olgan botda ishlaydi
     markup = {"inline_keyboard": [[{"text": b["text"], "url": b["url"]}] for b in (bc.buttons or [])]} if bc.buttons else None
 
     def send(method, params, files=None):
@@ -96,8 +97,8 @@ def deliver(chat_id: int, bc) -> str:
     method, field = ("sendPhoto", "photo") if bc.media_type == "photo" else ("sendVideo", "video")
     caption = text if len(text) <= 1000 else ""
     params = {"chat_id": chat_id, "caption": caption, "reply_markup": markup if caption or not text else None}
-    if bc.media_file_id:
-        res = send(method, {**params, field: bc.media_file_id})
+    if file_id:
+        res = send(method, {**params, field: file_id})
     else:
         with open(bc.media_path, "rb") as f:
             res = send(method, params, {field: (bc.media_path.split("/")[-1], f.read())})

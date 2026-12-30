@@ -1,13 +1,16 @@
 """Reklama (ommaviy xabar) yuborish."""
+import json
 import logging
 import re
 import time
 
 from sqlalchemy import func, select
 
+from ..config import settings
 from ..database import SessionLocal
 from ..errors import AppError
 from ..models import Bot, Broadcast, User, utcnow
+from ..security import decrypt
 from . import telegram
 
 log = logging.getLogger("broadcast")
@@ -21,7 +24,53 @@ def recipients_query(bc: Broadcast):
     return q
 
 
+def bot_targets(db) -> list:
+    """Barcha yaratilgan botlarga yozgan foydalanuvchilar: [[bot_id, tg_id], ...]"""
+    out = []
+    for bot_id in db.scalars(select(Bot.id).where(Bot.deleted == False).order_by(Bot.id)):  # noqa: E712
+        f = settings.DATA_DIR / "instances" / str(bot_id) / "users.txt"
+        if f.exists():
+            out += [[bot_id, int(x)] for x in dict.fromkeys(f.read_text().split()) if x.isdigit()]
+    return out
+
+
+def _snapshot(bc_id: int):
+    return settings.DATA_DIR / "broadcasts" / f"{bc_id}.json"
+
+
+def _bots_batch(db, bc: Broadcast):
+    targets = json.loads(_snapshot(bc.id).read_text())
+    if bc.cursor >= len(targets):
+        bc.status, bc.finished_at = "done", utcnow()
+        db.commit()
+        return
+    for bot_id, tg_id in targets[bc.cursor:bc.cursor + BATCH]:
+        bot = db.get(Bot, bot_id)
+        for attempt in range(2):
+            try:
+                telegram.deliver(tg_id, bc, decrypt(bot.token_enc))
+                bc.sent += 1
+                break
+            except telegram.TgError as e:
+                if e.retry_after and attempt == 0:
+                    time.sleep(min(e.retry_after, 30))
+                    continue
+                bc.failed += 1
+                break
+            except Exception:
+                log.exception("deliver failed")
+                bc.failed += 1
+                break
+        bc.cursor += 1
+        db.commit()
+        db.refresh(bc)
+        if bc.status != "running":
+            return
+
+
 def count_recipients(db, bc: Broadcast) -> int:
+    if bc.target == "bots":
+        return len(bot_targets(db))
     return db.scalar(select(func.count()).select_from(recipients_query(bc).subquery()))
 
 
@@ -43,6 +92,12 @@ def start(db, bc: Broadcast):
         raise AppError("Reklama bo'sh")
     if bc.status != "stopped":  # to'xtatilgan bo'lsa davom ettiriladi
         bc.total, bc.sent, bc.failed, bc.cursor = count_recipients(db, bc), 0, 0, 0
+        if bc.target == "bots":
+            path = _snapshot(bc.id)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            targets = bot_targets(db)
+            path.write_text(json.dumps(targets))
+            bc.total = len(targets)
     bc.status, bc.started_at = "running", bc.started_at or utcnow()
     db.commit()
 
@@ -67,6 +122,9 @@ def run_batch() -> bool:
         bc = db.scalar(select(Broadcast).where(Broadcast.status == "running").order_by(Broadcast.id).limit(1))
         if not bc:
             return False
+        if bc.target == "bots":
+            _bots_batch(db, bc)
+            return True
         rows = db.execute(recipients_query(bc).where(User.id > bc.cursor).order_by(User.id).limit(BATCH)).all()
         if not rows:
             bc.status, bc.finished_at = "done", utcnow()

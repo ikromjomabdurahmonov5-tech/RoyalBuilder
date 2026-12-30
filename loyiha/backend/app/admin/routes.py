@@ -260,7 +260,7 @@ async def broadcast_create(text: str = Form(""), target: str = Form("all"), temp
         btns = broadcast.clean_buttons(json.loads(buttons or "[]"))
     except (json.JSONDecodeError, AttributeError):
         raise AppError("Tugmalar formati noto'g'ri")
-    if target not in ("all", "template"):
+    if target not in ("all", "template", "bots"):
         raise AppError("Maqsad noto'g'ri")
     if target == "template" and not db.get(BotTemplate, template_id):
         raise AppError("Shablon tanlang")
@@ -337,6 +337,7 @@ def forced_list(ctx=Depends(need("forced")), db=Depends(get_db)):
 @router.post("/forced")
 def forced_add(body: ForcedIn, ctx=Depends(need("forced")), db=Depends(get_db)):
     c = forced.add(db, body.chat, body.title, body.bot_id)
+    forced.sync(db)
     platform.audit(db, ctx.tg_id, "forced-add", c.chat)
     return _fc_view(c)
 
@@ -348,6 +349,7 @@ def forced_edit(cid: int, body: ForcedIn, ctx=Depends(need("forced")), db=Depend
         raise AppError("Kanal topilmadi", 404)
     c.chat, c.title, c.bot_id = _norm_chat(body.chat), body.title[:100], body.bot_id
     db.commit()
+    forced.sync(db)
     platform.audit(db, ctx.tg_id, "forced-edit", c.chat)
     return _fc_view(c)
 
@@ -358,6 +360,7 @@ def forced_delete(cid: int, ctx=Depends(need("forced")), db=Depends(get_db)):
     if c:
         db.delete(c)
         db.commit()
+        forced.sync(db)
         platform.audit(db, ctx.tg_id, "forced-del", c.chat)
     return {}
 

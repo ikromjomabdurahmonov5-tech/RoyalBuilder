@@ -96,7 +96,12 @@ def start_now(db, bot: Bot):
     if not (tpl_dir(tpl.id) / "main.py").exists():
         raise AppError("Shablon fayllari topilmadi", 500)
     try:
-        get_runner().start(bot.id, tpl, build_env(db, bot, tpl))
+        env = build_env(db, bot, tpl)
+        try:  # eski webhook qolgan bo'lsa polling bot xabar olmaydi
+            telegram.call(env["BOT_TOKEN"], "deleteWebhook", timeout=10)
+        except Exception:
+            log.warning("webhook o'chirilmadi: bot %s", bot.id)
+        get_runner().start(bot.id, tpl, env)
         forced.sync(db)
     except RunnerError as e:
         raise AppError(str(e), 500)

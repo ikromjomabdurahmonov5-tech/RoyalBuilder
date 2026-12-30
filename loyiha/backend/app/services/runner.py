@@ -10,6 +10,7 @@ import sys
 import tarfile
 import tempfile
 import threading
+import time
 from pathlib import Path
 
 import psutil
@@ -137,40 +138,40 @@ class ProcessRunner:
         except psutil.Error:
             return False
 
+    def ensure_libs(self, tpl):
+        """Shablonning requirements.txt kutubxonalarini o'rnatadi (har versiya uchun bir marta)."""
+        src = tpl_dir(tpl.id)
+        req, libs = src / "requirements.txt", src / f"libs_v{tpl.version}"
+        if not req.exists() or not req.read_text("utf-8-sig", "replace").strip():
+            return None
+        if not (libs / ".ok").exists():
+            r = subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--target", str(libs), "-r", str(req)], capture_output=True, timeout=600)
+            if r.returncode != 0:
+                raise RunnerError("Kutubxonalar o'rnatilmadi: " + r.stderr.decode("utf-8", "replace")[-250:])
+            (libs / ".ok").write_text("ok")
+        return libs
+
     def start(self, bot_id, tpl, env):
         self.stop(bot_id)
+        libs = self.ensure_libs(tpl)
         d, src = self.inst(bot_id), tpl_dir(tpl.id)
         shutil.copy2(src / "main.py", d / "main.py")
-        has_web = (src / "web.py").exists()
-        if has_web:
-            shutil.copy2(src / "web.py", d / "web.py")
-
-        keys = ("PATH", "SYSTEMROOT", "SYSTEMDRIVE", "TEMP", "TMP", "HOME", "USERPROFILE", "LANG")
-        keep = {k: os.environ[k] for k in keys if k in os.environ}
-        full = {
-            **keep,
-            "PYTHONUTF8": "1",
-            "PYTHONUNBUFFERED": "1",
-            "PYTHONPATH": str(Path(__file__).resolve().parents[1] / "guard"),
-            "CHECK_TOKEN": settings.MAIN_BOT_TOKEN,
-            **{k: str(v) for k, v in env.items()},
-        }
-        if os.name == "nt":
-            kw = {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP}
-        else:
-            kw = {"start_new_session": True}
-
+        keep = {k: os.environ[k] for k in ("PATH", "SYSTEMROOT", "SYSTEMDRIVE", "TEMP", "TMP", "HOME", "USERPROFILE", "LANG") if k in os.environ}
+        full = {**keep, "PYTHONUTF8": "1", "PYTHONUNBUFFERED": "1", "PYTHONPATH": str(Path(__file__).resolve().parents[1] / "guard"), "CHECK_TOKEN": settings.MAIN_BOT_TOKEN, **{k: str(v) for k, v in env.items()}}
+        if libs:
+            full["PYTHONPATH"] += os.pathsep + str(libs.resolve())
+        kw = {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == "nt" else {"start_new_session": True}
         with open(d / "bot.log", "ab") as lf:
-            p = subprocess.Popen([sys.executable, "main.py"], cwd=str(d), env=full,
-                                 stdin=subprocess.DEVNULL, stdout=lf, stderr=subprocess.STDOUT, **kw)
+            p = subprocess.Popen([sys.executable, "main.py"], cwd=str(d), env=full, stdin=subprocess.DEVNULL, stdout=lf, stderr=subprocess.STDOUT, **kw)
         self._procs[bot_id] = p
         (d / "pid").write_text(str(p.pid))
-
-        if has_web and full.get("FEAT_WEB") == "1":
+        time.sleep(4)  # darhol o'chib qolsa, "ishlayapti" demaymiz
+        if p.poll() is not None:
+            raise RunnerError("Bot darhol to'xtadi: " + self.logs(bot_id, 5)[-250:])
+        if (src / "web.py").exists() and full.get("FEAT_WEB") == "1":
+            shutil.copy2(src / "web.py", d / "web.py")
             with open(d / "web.log", "ab") as lf:
-                w = subprocess.Popen([sys.executable, "web.py"], cwd=str(d),
-                                     env={**full, "PORT": str(9000 + bot_id)},
-                                     stdin=subprocess.DEVNULL, stdout=lf, stderr=subprocess.STDOUT, **kw)
+                w = subprocess.Popen([sys.executable, "web.py"], cwd=str(d), env={**full, "PORT": str(9000 + bot_id)}, stdin=subprocess.DEVNULL, stdout=lf, stderr=subprocess.STDOUT, **kw)
             (d / "webpid").write_text(str(w.pid))
 
     def _stop_web(self, bot_id):
